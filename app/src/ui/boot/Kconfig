@@ -1,0 +1,32 @@
+# Copyright (c) 2025 ZSWatch Project
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Boot"
+    config ZSW_BOOT_LOGO
+        bool
+        prompt "Enable boot logo animation"
+        default y
+        help
+            Show an animated boot logo splash screen before the watchface.
+            The logo consists of 4 frames that cycle for a configurable duration.
+
+    if ZSW_BOOT_LOGO
+        config ZSW_BOOT_LOGO_DURATION_MS
+            int
+            prompt "Boot logo total duration in milliseconds"
+            default 3000
+            range 1000 10000
+            help
+                Total duration of the boot logo animation (excluding fade-in/fade-out).
+                The animation will cycle through 4 frames for this duration.
+
+        config ZSW_BOOT_LOGO_FRAME_MS
+            int
+            prompt "Boot logo frame duration in milliseconds"
+            default 200
+            range 50 1000
+            help
+                Duration each frame is displayed during the animation cycle.
+                Frame rate = 1000 / frame_duration ms.
+    endif
+endmenu

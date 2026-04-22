@@ -8,5 +8,6 @@ menu "UI"
         source "subsys/logging/Kconfig.template.log_config"
     endmenu
 
+    rsource "boot/Kconfig"
     rsource "utils/Kconfig"
 endmenu

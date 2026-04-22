@@ -18,6 +18,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/zbus/zbus.h>
 #include <zephyr/random/random.h>
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
 
 #include "events/battery_event.h"
 
@@ -139,10 +140,15 @@ static int divider_setup(void)
     };
 
     if (cfg->output_ohm != 0) {
-        accp->input_positive = SAADC_CH_PSELP_PSELP_AnalogInput0
-                               + iocp->channel;
+        /* iocp->channel is the 0-based NRF_SAADC_AINx value from DT
+         * (e.g. io-channels = <&adc 7> -> NRF_SAADC_AIN7 = 7).
+         * The new nrfx API uses 0-based NRFX_ANALOG_EXTERNAL_AINx indexing,
+         * which matches NRF_SAADC_AINx directly. The old CMSIS constant
+         * SAADC_CH_PSELP_PSELP_AnalogInput0 = 1 must NOT be added here.
+         */
+        accp->input_positive = iocp->channel;
     } else {
-        accp->input_positive = SAADC_CH_PSELP_PSELP_VDD;
+        accp->input_positive = NRF_SAADC_VDD;
     }
 
     asp->resolution = 14;

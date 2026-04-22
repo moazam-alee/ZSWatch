@@ -101,7 +101,7 @@
 &i2c1 {
     compatible = "nordic,nrf-twim";
     status = "okay";
-    clock-frequency = <I2C_BITRATE_FAST>;
+    clock-frequency = <I2C_BITRATE_STANDARD>;
     zephyr,concat-buf-size = <512>;
 
     pinctrl-0 = <&i2c1_default>;

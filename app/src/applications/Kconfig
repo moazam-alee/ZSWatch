@@ -40,6 +40,11 @@ menu "Applications"
         prompt "Activate the application 'Chronos'"
         default y
 
+    config APPLICATIONS_USE_RFID
+        bool
+        prompt "Activate the application 'RFID'"
+        default y
+
     rsource "watchface/Kconfig"
     rsource "settings/Kconfig"
     rsource "notification/Kconfig"

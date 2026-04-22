@@ -4,6 +4,8 @@
 FILE(GLOB ui_sources *.c)
 target_sources(app PRIVATE ${ui_sources})
 
+add_subdirectory(boot)
 add_subdirectory(watchfaces)
 
+include_directories(boot)
 include_directories(watchfaces)
